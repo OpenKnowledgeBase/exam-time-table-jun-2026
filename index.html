@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=yes">
+  <title>Exam Schedule • IGNOU BCA June 2026</title>
+  <!-- Google Font Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 for professional icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f4f9f4;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      padding: 24px 20px;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #1e2e1e;
+      margin: 0;
+    }
+
+    .dashboard {
+      max-width: 750px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .header {
+      margin-bottom: 30px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .icon-badge {
+      background: #ffffff;
+      width: 52px;
+      height: 52px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 22px -10px rgba(0, 100, 0, 0.12);
+      color: #5d9b3e;
+      font-size: 26px;
+      border: 1px solid rgba(93, 155, 62, 0.2);
+      background: linear-gradient(145deg, #ffffff 0%, #f6fdf4 100%);
+    }
+
+    .header-text h1 {
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: -0.6px;
+      color: #1f3b1a;
+      line-height: 1.2;
+    }
+
+    .header-text .sub {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+      color: #3e5532;
+      font-weight: 500;
+      font-size: 15px;
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(2px);
+      padding: 4px 8px;
+      border-radius: 30px;
+    }
+
+    .sub i {
+      font-size: 15px;
+      color: #6d9b4c;
+    }
+
+    .year-tag {
+      background: #ffffff;
+      padding: 8px 18px;
+      border-radius: 40px;
+      font-weight: 650;
+      font-size: 15px;
+      color: #365d1e;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      letter-spacing: -0.2px;
+      box-shadow: 0 6px 14px rgba(67, 103, 33, 0.08);
+      border: 1px solid #e0efd7;
+      background: #fafff8;
+    }
+
+    .year-tag i {
+      color: #7bb843;
+      font-size: 16px;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 28px;
+      padding: 20px 26px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 12px 26px rgba(56, 88, 32, 0.06), 0 2px 6px rgba(60, 90, 20, 0.04);
+      border: 1px solid #dbead1;
+      transition: all 0.25s ease;
+      backdrop-filter: blur(2px);
+      background: #ffffff;
+    }
+
+    .card:hover {
+      border-color: #b5d3a2;
+      box-shadow: 0 22px 32px -14px rgba(64, 115, 35, 0.12);
+      transform: translateY(-2px);
+      background: #fefefa;
+    }
+
+    .course {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .code-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+
+    .code {
+      font-size: 13px;
+      font-weight: 700;
+      background: #e9f3e1;
+      color: #2d5718;
+      padding: 5px 14px;
+      border-radius: 40px;
+      letter-spacing: 0.3px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      width: fit-content;
+      border: 1px solid #c5e0af;
+      background: #f2faec;
+    }
+
+    .code i {
+      font-size: 13px;
+      color: #4b8230;
+    }
+
+    .name {
+      font-size: 18px;
+      font-weight: 650;
+      line-height: 1.4;
+      color: #172e12;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .name i {
+      color: #6b8c4a;
+      font-size: 17px;
+      opacity: 0.85;
+    }
+
+    .date {
+      font-size: 14px;
+      color: #44593a;
+      margin-top: 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 550;
+      background: #f8fdf5;
+      padding: 4px 10px;
+      border-radius: 30px;
+      width: fit-content;
+    }
+
+    .date i {
+      font-size: 15px;
+      color: #5d8c3b;
+      width: 18px;
+      text-align: center;
+    }
+
+    .time {
+      background: #f8fdf4;
+      border: 1px solid #cde0bb;
+      padding: 12px 22px;
+      border-radius: 20px;
+      font-weight: 650;
+      font-size: 15px;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #1e4014;
+      background: #ffffff;
+      box-shadow: 0 6px 14px rgba(82, 128, 47, 0.06);
+      transition: 0.2s;
+      letter-spacing: -0.2px;
+    }
+
+    .time i {
+      color: #6ea943;
+      font-size: 18px;
+    }
+
+    .card:nth-child(even) .time {
+      background: #f7fef4;
+      border-color: #d2e5be;
+    }
+
+    .divider-icon {
+      color: #9bb87f;
+      margin: 0 4px;
+      font-size: 12px;
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 16px;
+      }
+
+      .header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+        padding: 22px 20px;
+      }
+
+      .time {
+        width: 100%;
+        justify-content: center;
+        text-align: center;
+        padding: 14px;
+        font-size: 16px;
+        border-radius: 18px;
+      }
+
+      .name {
+        font-size: 17px;
+      }
+    }
+
+    .footer-note {
+      margin-top: 26px;
+      font-size: 13.5px;
+      color: #4d6340;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      justify-content: flex-end;
+      border-top: 1px solid #d6e6c6;
+      padding-top: 18px;
+      font-weight: 500;
+      background: rgba(255,255,255,0.5);
+      backdrop-filter: blur(2px);
+      border-radius: 0 0 20px 20px;
+    }
+
+    .footer-note i {
+      color: #7faa57;
+      font-size: 15px;
+    }
+
+    .dashboard {
+      position: relative;
+    }
+
+    ::selection {
+      background: #c9e6b5;
+      color: #1a3911;
+    }
+  </style>
+</head>
+<body>
+  <div class="dashboard">
+    <div class="header">
+      <div class="header-left">
+        <div class="icon-badge">
+          <i class="fas fa-leaf"></i>
+        </div>
+        <div class="header-text">
+          <h1>Exam Schedule</h1>
+          <div class="sub">
+            <i class="fas fa-graduation-cap"></i> 
+            <span>IGNOU BCA</span>
+            <span class="divider-icon">•</span>
+            <span>June 2026</span>
+          </div>
+        </div>
+      </div>
+      <div class="year-tag">
+        <i class="far fa-clock"></i> <span>Term End</span>
+      </div>
+    </div>
+
+    <!-- MCS-206: Object Oriented Programming using Java (UPDATED) -->
+    <div class="card">
+      <div class="course">
+        <div class="code-row">
+          <span class="code"><i class="fas fa-code"></i> MCS206</span>
+        </div>
+        <div class="name">
+          <i class="fab fa-java" style="color: #55803a;"></i> 
+          Object Oriented Programming using Java
+        </div>
+        <div class="date">
+          <i class="far fa-calendar-check"></i> 11 June 2026
+        </div>
+      </div>
+      <div class="time">
+        <i class="far fa-sun" style="color: #e6a321;"></i> 2 PM – 5 PM
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="course">
+        <div class="code-row">
+          <span class="code"><i class="fas fa-network-wired"></i> BCS041</span>
+        </div>
+        <div class="name">
+          <i class="fas fa-server" style="color: #4f7135;"></i> 
+          Fundamentals of Computer Networks
+        </div>
+        <div class="date">
+          <i class="far fa-calendar-check"></i> 12 June 2026
+        </div>
+      </div>
+      <div class="time">
+        <i class="far fa-clock" style="color: #5c883a;"></i> 10 AM – 1 PM
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="course">
+        <div class="code-row">
+          <span class="code"><i class="fas fa-globe"></i> BCS053</span>
+        </div>
+        <div class="name">
+          <i class="fas fa-code-branch" style="color: #507e2e;"></i> 
+          Web Programming
+        </div>
+        <div class="date">
+          <i class="far fa-calendar-check"></i> 25 June 2026
+        </div>
+      </div>
+      <div class="time">
+        <i class="far fa-clock" style="color: #5c883a;"></i> 10 AM – 1 PM
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="course">
+        <div class="code-row">
+          <span class="code"><i class="fas fa-language"></i> BEGLA136</span>
+        </div>
+        <div class="name">
+          <i class="fas fa-briefcase" style="color: #688547;"></i> 
+          English at the Workplace
+        </div>
+        <div class="date">
+          <i class="far fa-calendar-check"></i> 09 July 2026
+        </div>
+      </div>
+      <div class="time">
+        <i class="far fa-sun" style="color: #e6a321;"></i> 2 PM – 5 PM
+      </div>
+    </div>
+
+    <div class="footer-note">
+      <i class="fas fa-check-circle"></i> All times in IST • Be seated 30 min prior 
+      <span style="margin-left: 6px; font-size:13px; color:#628a41;"><i class="fas fa-seedling"></i></span>
+    </div>
+  </div>
+</body>
+</html>
